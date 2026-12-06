@@ -341,6 +341,39 @@ addEventListener('resize',()=>{
 </script>
 </body>
 </html>
+tan2(dx,dz);
+    w.legs[0].rotation.x=Math.sin(t*8+w.phase)*.65;
+    w.legs[1].rotation.x=-Math.sin(t*8+w.phase)*.65;
+   }else{
+    w.target=null;
+    w.legs.forEach(l=>l.rotation.x=0);
+   }
+  }else if(w.working){
+   w.legs.forEach(l=>l.rotation.x=0);
+   w.arms[0].rotation.x=Math.sin(t*5+w.phase)*.35;
+   w.arms[1].rotation.x=-Math.sin(t*5+w.phase)*.35;
+  }else{
+   w.legs.forEach(l=>l.rotation.x=0);
+   w.arms.forEach(a=>a.rotation.x=Math.sin(t*.8+w.phase)*.04);
+  }
+ });
+
+ orbit.update();
+ renderer.render(scene,camera);
+}
+animate();
+
+checkOrders();
+setInterval(checkOrders,7000);
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
 entById('info').textContent='Aktivitas: '+selected.activity;
    if(mode==='follow')followTarget.copy(selected.root.position);
   }
