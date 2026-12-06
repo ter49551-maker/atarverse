@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATARVERSE — Your AI Company</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #080d18;
+      color: white;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      border-bottom: 1px solid #263248;
+    }
+    .logo { font-size: 24px; font-weight: bold; color: #72e5ff; }
+    nav a { color: #cbd5e1; margin-left: 18px; text-decoration: none; }
+    .hero {
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: radial-gradient(ellipse at top, #17365c, #080d18 70%);
+    }
+    .hero h1 { font-size: clamp(38px, 8vw, 70px); margin: 15px 0; }
+    .hero h1 span { color: #72e5ff; }
+    .hero p { color: #b5c4d8; line-height: 1.8; }
+    .button {
+      display: inline-block;
+      background: #72e5ff;
+      color: #07111e;
+      padding: 14px 25px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    section { padding: 55px 7%; }
+    h2 { text-align: center; font-size: 30px; }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 18px;
+      margin-top: 35px;
+    }
+    .service {
+      background: #111d30;
+      border: 1px solid #263b58;
+      border-radius: 15px;
+      padding: 25px;
+    }
+    .service h3 { color: #72e5ff; }
+    .service p { color: #b5c4d8; line-height: 1.6; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #8292a8;
+      border-top: 1px solid #263248;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ATARVERSE</div>
+    <nav><a href="#layanan">Layanan</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p>YOUR AI COMPANY, YOUR VIRTUAL WORLD</p>
+      <h1>Welcome to <span>ATARVERSE</span></h1>
+      <p>Creative Digital Agency powered by Artificial Intelligence.</p>
+      <a class="button" href="#layanan">Jelajahi Layanan</a>
+    </div>
+
+    <section id="layanan">
+      <h2>Layanan Kami</h2>
+      <div class="services">
+        <div class="service">
+          <h3>🎬 Video Creator</h3>
+          <p>Pembuatan video promosi dan konten digital.</p>
+        </div>
+        <div class="service">
+          <h3>✍️ Script Writer</h3>
+          <p>Naskah iklan, cerita, dan konten media sosial.</p>
+        </div>
+        <div class="service">
+          <h3>🎙️ AI Voice</h3>
+          <p>Narasi dan voice-over untuk kebutuhan konten.</p>
+        </div>
+        <div class="service">
+          <h3>🎨 Design Studio</h3>
+          <p>Desain kreatif dan aset promosi digital.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 ATARVERSE. All rights reserved.</footer>
+</body>
+</html>
