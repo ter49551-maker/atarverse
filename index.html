@@ -2,105 +2,231 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATARVERSE — Your AI Company</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #080d18;
-      color: white;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 7%;
-      border-bottom: 1px solid #263248;
-    }
-    .logo { font-size: 24px; font-weight: bold; color: #72e5ff; }
-    nav a { color: #cbd5e1; margin-left: 18px; text-decoration: none; }
-    .hero {
-      text-align: center;
-      padding: 100px 20px 80px;
-      background: radial-gradient(ellipse at top, #17365c, #080d18 70%);
-    }
-    .hero h1 { font-size: clamp(38px, 8vw, 70px); margin: 15px 0; }
-    .hero h1 span { color: #72e5ff; }
-    .hero p { color: #b5c4d8; line-height: 1.8; }
-    .button {
-      display: inline-block;
-      background: #72e5ff;
-      color: #07111e;
-      padding: 14px 25px;
-      border-radius: 9px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 20px;
-    }
-    section { padding: 55px 7%; }
-    h2 { text-align: center; font-size: 30px; }
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-      gap: 18px;
-      margin-top: 35px;
-    }
-    .service {
-      background: #111d30;
-      border: 1px solid #263b58;
-      border-radius: 15px;
-      padding: 25px;
-    }
-    .service h3 { color: #72e5ff; }
-    .service p { color: #b5c4d8; line-height: 1.6; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #8292a8;
-      border-top: 1px solid #263248;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATARVERSE — Your AI Company</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263248}
+.logo{font-size:25px;font-weight:bold;color:#72e5ff}
+nav a{color:#cbd5e1;text-decoration:none;margin-left:15px}
+.hero{text-align:center;padding:75px 20px;background:radial-gradient(ellipse at top,#17365c,#080d18 70%)}
+.hero h1{font-size:clamp(38px,8vw,65px);margin:15px 0}
+.hero h1 span{color:#72e5ff}
+p{color:#b5c4d8;line-height:1.7}
+section{padding:45px 7%}
+h2{text-align:center;font-size:29px}
+.services,.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:25px}
+.card,.panel{background:#111d30;border:1px solid #263b58;border-radius:15px;padding:22px}
+.card h3{color:#72e5ff}
+.card button{margin-top:10px}
+.panel{max-width:700px;margin:25px auto}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;background:#091426;color:white;border:1px solid #38516d;border-radius:8px}
+textarea{min-height:110px;resize:vertical}
+button,.btn{background:#72e5ff;color:#07111e;border:0;padding:13px 19px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#294663;color:white}
+label{color:#dce9f6;font-size:14px}
+.small{font-size:13px;color:#91a6bf}
+#status{padding:12px;border-radius:8px;margin-top:12px;white-space:pre-wrap}
+footer{text-align:center;padding:25px;color:#8292a8;border-top:1px solid #263248}
+.hidden{display:none}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">ATARVERSE</div>
-    <nav><a href="#layanan">Layanan</a></nav>
-  </header>
+<header>
+ <div class="logo">ATARVERSE</div>
+ <nav><a href="#layanan">Layanan</a><a href="#pesan">Pesan</a></nav>
+</header>
 
-  <main>
-    <div class="hero">
-      <p>YOUR AI COMPANY, YOUR VIRTUAL WORLD</p>
-      <h1>Welcome to <span>ATARVERSE</span></h1>
-      <p>Creative Digital Agency powered by Artificial Intelligence.</p>
-      <a class="button" href="#layanan">Jelajahi Layanan</a>
-    </div>
+<main>
+<div class="hero">
+ <p>YOUR AI COMPANY, YOUR VIRTUAL WORLD</p>
+ <h1>Welcome to <span>ATARVERSE</span></h1>
+ <p>Creative Digital Agency powered by Artificial Intelligence.</p>
+ <a class="btn" href="#pesan">Mulai Pesanan</a>
+</div>
 
-    <section id="layanan">
-      <h2>Layanan Kami</h2>
-      <div class="services">
-        <div class="service">
-          <h3>🎬 Video Creator</h3>
-          <p>Pembuatan video promosi dan konten digital.</p>
-        </div>
-        <div class="service">
-          <h3>✍️ Script Writer</h3>
-          <p>Naskah iklan, cerita, dan konten media sosial.</p>
-        </div>
-        <div class="service">
-          <h3>🎙️ AI Voice</h3>
-          <p>Narasi dan voice-over untuk kebutuhan konten.</p>
-        </div>
-        <div class="service">
-          <h3>🎨 Design Studio</h3>
-          <p>Desain kreatif dan aset promosi digital.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+<section id="layanan">
+<h2>Layanan ATARVERSE</h2>
+<div class="services">
+ <div class="card"><h3>🎬 Video Creator</h3><p>Video promosi, iklan, dan konten media sosial.</p></div>
+ <div class="card"><h3>✍️ Script Writer</h3><p>Naskah iklan, cerita, dan ide konten.</p></div>
+ <div class="card"><h3>🎙️ AI Voice</h3><p>Narasi dan voice-over digital.</p></div>
+ <div class="card"><h3>🎨 Design Studio</h3><p>Poster, desain promosi, dan branding.</p></div>
+ <div class="card"><h3>📈 Marketing</h3><p>Strategi promosi dan pengembangan bisnis.</p></div>
+</div>
+</section>
 
-  <footer>© 2026 ATARVERSE. All rights reserved.</footer>
+<section>
+<h2>Inspirasi Ide Konten</h2>
+<div class="ideas">
+ <div class="card"><h3>🔥 Promo Produk</h3><p>Buat video promosi untuk menarik pelanggan.</p><button onclick="pilihIde('Buatkan konten promosi produk saya.')">Pilih ide</button></div>
+ <div class="card"><h3>📱 Konten Sosial Media</h3><p>Buat konten Instagram, TikTok, dan lainnya.</p><button onclick="pilihIde('Buatkan konten media sosial yang menarik.')">Pilih ide</button></div>
+ <div class="card"><h3>✨ Branding Bisnis</h3><p>Bangun identitas merek yang menarik.</p><button onclick="pilihIde('Saya ingin membuat branding untuk bisnis saya.')">Pilih ide</button></div>
+ <div class="card"><h3>💡 Ide Bisnis</h3><p>Kembangkan ide dan konsep usaha.</p><button onclick="pilihIde('Bantu saya mengembangkan ide bisnis.')">Pilih ide</button></div>
+</div>
+</section>
+
+<section id="pesan">
+<h2>Mulai Proyek Bersama Kami</h2>
+
+<div class="panel" id="authPanel">
+<h3>👤 Akun Pelanggan</h3>
+<p class="small">Daftar akun baru atau login jika sudah memiliki akun.</p>
+<label>Nama lengkap (untuk pendaftaran)</label>
+<input id="nama" placeholder="Nama lengkap">
+<label>Email</label>
+<input id="email" type="email" placeholder="email@contoh.com">
+<label>Password</label>
+<input id="password" type="password" placeholder="Minimal 6 karakter">
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button onclick="daftar()">Daftar</button>
+<button class="secondary" onclick="login()">Login</button>
+</div>
+<div id="authStatus"></div>
+</div>
+
+<div class="panel hidden" id="orderPanel">
+<h3>📝 Formulir Pesanan</h3>
+<p id="userInfo" class="small"></p>
+<label>Nama proyek / bisnis</label>
+<input id="judul" placeholder="Contoh: Promosi produk kopi">
+<label>Layanan yang dibutuhkan</label>
+<select id="layananPilihan">
+<option value="Video Creator">Video Creator</option>
+<option value="Script Writer">Script Writer</option>
+<option value="AI Voice">AI Voice</option>
+<option value="Design Studio">Design Studio</option>
+<option value="Marketing">Marketing</option>
+<option value="Lainnya">Lainnya</option>
+</select>
+<label>Nomor WhatsApp aktif</label>
+<input id="wa" type="tel" placeholder="Contoh: 628123456789">
+<label>Ceritakan kebutuhan proyek</label>
+<textarea id="deskripsi" placeholder="Jelaskan ide, target pelanggan, gaya konten, dan detail lainnya..."></textarea>
+<label>Upload foto/video referensi (opsional)</label>
+<input id="file" type="file" accept="image/*,video/*">
+<p class="small">Maksimal 50 MB per file. File disimpan di penyimpanan privat ATARVERSE.</p>
+<button id="submitOrder" onclick="kirimPesanan()">Kirim Pesanan</button>
+<button class="secondary" onclick="logout()">Logout</button>
+<div id="orderStatus"></div>
+</div>
+</section>
+</main>
+<footer>© 2026 ATARVERSE. All rights reserved.</footer>
+
+<script>
+const SUPABASE_URL = "https://rdekkuvhiqypkuftkbco.supabase.co";
+const SUPABASE_KEY = "sb_publishable_1sG8uA2sjpgfm5XdHAjYcA_TpllHn0m";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser = null;
+
+function pesan(id,teks,warna="#b5c4d8"){
+ const el=document.getElementById(id);
+ el.textContent=teks;
+ el.style.color=warna;
+}
+function pilihIde(teks){
+ document.getElementById("deskripsi").value=teks;
+ document.getElementById("pesan").scrollIntoView({behavior:"smooth"});
+}
+async function periksaLogin(){
+ const {data:{session}}=await db.auth.getSession();
+ currentUser=session?.user||null;
+ tampilkanAkun();
+}
+function tampilkanAkun(){
+ document.getElementById("authPanel").classList.toggle("hidden",!!currentUser);
+ document.getElementById("orderPanel").classList.toggle("hidden",!currentUser);
+ if(currentUser) document.getElementById("userInfo").textContent="Login sebagai: "+currentUser.email;
+}
+async function daftar(){
+ const nama=document.getElementById("nama").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!nama||!email||password.length<6){
+  pesan("authStatus","Isi nama, email, dan password minimal 6 karakter.","#ff9b9b");return;
+ }
+ pesan("authStatus","Sedang membuat akun...");
+ const {data,error}=await db.auth.signUp({
+  email,password,options:{data:{full_name:nama}}
+ });
+ if(error){pesan("authStatus",error.message,"#ff9b9b");return;}
+ if(data.session){
+  currentUser=data.user;tampilkanAkun();
+  pesan("authStatus","Akun berhasil dibuat!","#72e5ff");
+ }else{
+  pesan("authStatus","Pendaftaran berhasil. Cek email untuk verifikasi, lalu login.");
+ }
+}
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){pesan("authStatus","Isi email dan password dulu.","#ff9b9b");return;}
+ pesan("authStatus","Sedang login...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){pesan("authStatus",error.message,"#ff9b9b");return;}
+ currentUser=data.user;tampilkanAkun();
+ pesan("authStatus","Login berhasil!","#72e5ff");
+}
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;tampilkanAkun();
+ pesan("authStatus","Kamu sudah logout.");
+}
+async function kirimPesanan(){
+ if(!currentUser){pesan("orderStatus","Login terlebih dahulu.","#ff9b9b");return;}
+ const judul=document.getElementById("judul").value.trim();
+ const layanan=document.getElementById("layananPilihan").value;
+ const wa=document.getElementById("wa").value.trim();
+ const deskripsi=document.getElementById("deskripsi").value.trim();
+ const file=document.getElementById("file").files[0];
+ if(!judul||!wa||!deskripsi){
+  pesan("orderStatus","Lengkapi nama proyek, WhatsApp, dan deskripsi.","#ff9b9b");return;
+ }
+ if(file&&file.size>50*1024*1024){
+  pesan("orderStatus","Ukuran file maksimal 50 MB.","#ff9b9b");return;
+ }
+ const tombol=document.getElementById("submitOrder");
+ tombol.disabled=true;
+ pesan("orderStatus","Sedang mengirim pesanan...");
+ try{
+  let infoFile="";
+  if(file){
+   const aman=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   const path=currentUser.id+"/"+Date.now()+"_"+aman;
+   const {error:uploadError}=await db.storage.from("customer-files").upload(path,file);
+   if(uploadError) throw uploadError;
+   infoFile="\n\nFile referensi tersimpan: "+path;
+  }
+  const isi="Layanan: "+layanan+"\nWhatsApp pelanggan: "+wa+"\n\n"+deskripsi+infoFile;
+  const {error}=await db.from("orders").insert({
+   customer_id:currentUser.id,
+   title:judul,
+   description:isi,
+   status:"pending"
+  });
+  if(error) throw error;
+  pesan("orderStatus","Pesanan berhasil dikirim! Tim ATARVERSE akan memprosesnya.","#72e5ff");
+  document.getElementById("judul").value="";
+  document.getElementById("wa").value="";
+  document.getElementById("deskripsi").value="";
+  document.getElementById("file").value="";
+ }catch(error){
+  pesan("orderStatus","Gagal mengirim: "+error.message,"#ff9b9b");
+ }finally{
+  tombol.disabled=false;
+ }
+}
+db.auth.onAuthStateChange((_event,session)=>{
+ currentUser=session?.user||null;
+ tampilkanAkun();
+});
+periksaLogin();
+</script>
 </body>
 </html>
