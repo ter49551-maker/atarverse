@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATARVERSE 3D Office</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09111f;color:#fff;font-family:Arial,sans-serif}
+header{padding:16px 5%;background:#101d30;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#72e5ff}
+.online{color:#63e6a1;font-size:12px}
+main{padding:20px 5%;max-width:1100px;margin:auto}
+.muted{color:#a8b9ce}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat,.panel{background:#14243a;border:1px solid #29435f;border-radius:12px;padding:15px}
+.stat strong{display:block;color:#72e5ff;font-size:23px;margin-top:8px}
+.scene{background:linear-gradient(140deg,#193550,#0c1829);border:1px solid #35506b;border-radius:18px;padding:20px;overflow:hidden}
+.world{position:relative;width:320px;height:300px;margin:65px auto;transform:rotateX(55deg) rotateZ(-35deg);transform-style:preserve-3d}
+.floor{position:absolute;inset:0;background:#b7c9bf;border:7px solid #657f79;box-shadow:0 18px #405c58;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;padding:5px}
+.room{background:#dce5d9;border:3px solid #78938c;position:relative;display:flex;align-items:center;justify-content:center;color:#263d3c;font-size:12px;font-weight:bold;text-align:center}
+.desk{position:absolute;width:48px;height:30px;background:#95633d;border:3px solid #65432c;box-shadow:0 7px #553821;left:18%;top:28%}
+.desk:after{content:"💻";position:absolute;top:-24px;left:10px;font-size:19px}
+.desk.two{left:55%;top:55%}
+.plant{position:absolute;right:10%;bottom:10%;font-size:22px}
+.worker{position:absolute;z-index:5;font-size:29px;transform:rotateZ(35deg) rotateX(-55deg);filter:drop-shadow(1px 3px 2px #24352f);animation:walk 7s ease-in-out infinite alternate}
+.w1{left:17%;top:18%}
+.w2{left:65%;top:23%;animation-delay:-2s}
+.w3{left:30%;top:65%;animation-delay:-4s}
+.w4{left:70%;top:70%;animation-delay:-1s}
+@keyframes walk{0%{translate:0 0}30%{translate:30px 15px}60%{translate:-10px 35px}100%{translate:20px -5px}}
+.people{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.employee{background:#1b304b;border:1px solid #34516f;border-radius:10px;padding:13px;cursor:pointer}
+.employee.selected{border:2px solid #72e5ff;background:#203c5b}
+.avatar{font-size:28px}
+.employee small{display:block;color:#a8b9ce;margin-top:5px}
+button{border:0;background:#72e5ff;color:#09111f;border-radius:8px;padding:12px 15px;font-weight:bold;cursor:pointer;margin:4px}
+button.secondary{background:#29435f;color:white}
+.controls{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.message{background:#0d1b2d;padding:13px;border-radius:9px;color:#b9d1e8;min-height:45px;margin-top:12px}
+footer{text-align:center;color:#8093aa;padding:25px}
+@media(min-width:700px){.people{grid-template-columns:repeat(4,1fr)}.world{width:430px;height:360px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ATARVERSE</div>
+<div class="online">● OFFICE ONLINE</div>
+</header>
+<main>
+<h1>🏢 Virtual Headquarters</h1>
+<p class="muted">Selamat datang, Boss. Ini kantor virtual perusahaanmu.</p>
+
+<div class="stats">
+<div class="stat">Karyawan<strong>4</strong></div>
+<div class="stat">Departemen<strong>4</strong></div>
+<div class="stat">Status<strong style="font-size:17px">Aktif</strong></div>
+</div>
+
+<h2>🌆 Tampilan Kantor 3D</h2>
+<p class="muted">Pilih karyawan di bawah untuk melihat dan memberi perintah.</p>
+<div class="scene">
+<div class="world">
+<div class="floor">
+<div class="room">MANAGER ROOM<div class="desk"></div><span class="plant">🪴</span></div>
+<div class="room">SCRIPT ROOM<div class="desk two"></div></div>
+<div class="room">VIDEO STUDIO<div class="desk"></div></div>
+<div class="room">MARKETING<div class="desk two"></div></div>
+</div>
+<div class="worker w1">👨🏻‍💼</div>
+<div class="worker w2">👩🏻‍💻</div>
+<div class="worker w3">👨🏽‍🎨</div>
+<div class="worker w4">👩🏽‍💻</div>
+</div>
+</div>
+
+<h2>👨‍💻 Daftar Karyawan</h2>
+<div class="people">
+<div class="employee selected" onclick="selectWorker(0,this)">
+<div class="avatar">👨🏻‍💼</div><b>Manager AI</b><small id="s0">Mengatur tim</small>
+</div>
+<div class="employee" onclick="selectWorker(1,this)">
+<div class="avatar">👩🏻‍💻</div><b>Script Writer</b><small id="s1">Bekerja</small>
+</div>
+<div class="employee" onclick="selectWorker(2,this)">
+<div class="avatar">👨🏽‍🎨</div><b>Video Creator</b><small id="s2">Bekerja</small>
+</div>
+<div class="employee" onclick="selectWorker(3,this)">
+<div class="avatar">👩🏽‍💻</div><b>Marketing AI</b><small id="s3">Bekerja</small>
+</div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+<h2>👑 Panel BOS</h2>
+<p class="muted" id="selected">Karyawan terpilih: Manager AI</p>
+<div class="controls">
+<button onclick="command('Bekerja')">💻 Perintahkan Kerja</button>
+<button onclick="command('Istirahat')">☕ Istirahat</button>
+<button onclick="command('Meeting')">📋 Panggil Meeting</button>
+<button class="secondary" onclick="command('Pulang')">🏠 Pulangkan</button>
+</div>
+<div class="message" id="message">Selamat datang, Boss! Semua karyawan siap menerima perintah.</div>
+</div>
+</main>
+<footer>ATARVERSE © 2026 · Your AI Company, Your Virtual World</footer>
+
+<script>
+const names=['Manager AI','Script Writer','Video Creator','Marketing AI'];
+let selected=0;
+let states=['Mengatur tim','Bekerja','Bekerja','Bekerja'];
+function selectWorker(n,el){
+selected=n;
+document.querySelectorAll('.employee').forEach(x=>x.classList.remove('selected'));
+el.classList.add('selected');
+document.getElementById('selected').textContent='Karyawan terpilih: '+names[n];
+document.getElementById('message').textContent=names[n]+' sedang '+states[n]+'.';
+}
+function command(action){
+states[selected]=action;
+document.getElementById('s'+selected).textContent=action;
+document.getElementById('message').textContent='Perintah BOS: '+names[selected]+' sekarang '+action+'.';
+}
+</script>
+</body>
+</html>
