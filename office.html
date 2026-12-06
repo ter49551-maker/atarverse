@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATARVERSE Virtual Office</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09111f;color:white;font-family:Arial,sans-serif}
+header{padding:18px 5%;background:#111d30;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29415e}
+.logo{font-size:22px;font-weight:bold;color:#72e5ff}
+.status{font-size:12px;color:#65e6a4}
+main{padding:25px 5%}
+h1{margin-bottom:5px}
+.subtitle{color:#aabbd0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.stat,.room{background:#142239;border:1px solid #29415e;border-radius:13px;padding:17px}
+.stat strong{display:block;font-size:25px;color:#72e5ff;margin-top:8px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.room{min-height:190px}
+.room h3{color:#72e5ff}
+.people{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.person{background:#203653;padding:12px;border-radius:10px;text-align:center;flex:1;min-width:80px}
+.avatar{font-size:35px}
+.person small{display:block;color:#b7c9dd;margin-top:6px}
+button{border:0;background:#72e5ff;color:#09111f;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.97)}
+.log{background:#111d30;border-radius:12px;padding:18px;margin-top:20px}
+.log p{color:#b8c8db;border-bottom:1px solid #263a54;padding-bottom:9px}
+footer{text-align:center;color:#8193aa;padding:25px}
+@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ATARVERSE</div>
+<div class="status">● OFFICE ONLINE</div>
+</header>
+<main>
+<h1>Virtual Headquarters 🏢</h1>
+<p class="subtitle">Selamat datang, Boss! Pantau aktivitas perusahaanmu.</p>
+
+<div class="stats">
+<div class="stat">Karyawan<strong id="count">4</strong></div>
+<div class="stat">Departemen<strong>4</strong></div>
+<div class="stat">Status<strong style="font-size:18px">Beroperasi</strong></div>
+</div>
+
+<h2>👨‍💼 Tim ATARVERSE</h2>
+<div class="people">
+<div class="person"><div class="avatar">👨🏻‍💼</div><b>Manager AI</b><small>Memimpin tim</small></div>
+<div class="person"><div class="avatar">👩🏻‍💻</div><b>Script Writer</b><small>Menyusun naskah</small></div>
+<div class="person"><div class="avatar">👨🏽‍🎨</div><b>Video Creator</b><small>Membuat video</small></div>
+<div class="person"><div class="avatar">👩🏽‍💻</div><b>Marketing AI</b><small>Strategi promosi</small></div>
+</div>
+
+<h2>🏢 Ruangan Kantor</h2>
+<div class="rooms">
+<div class="room"><h3>📋 Manager Room</h3><p>Ruang pimpinan dan koordinasi karyawan.</p><button onclick="visit('Manager Room')">Masuk Ruangan</button></div>
+<div class="room"><h3>✍️ Script Department</h3><p>Tempat tim penulis menyusun naskah.</p><button onclick="visit('Script Department')">Masuk Ruangan</button></div>
+<div class="room"><h3>🎬 Video Studio</h3><p>Tempat produksi konten video.</p><button onclick="visit('Video Studio')">Masuk Ruangan</button></div>
+<div class="room"><h3>📈 Marketing Room</h3><p>Tempat perencanaan promosi.</p><button onclick="visit('Marketing Room')">Masuk Ruangan</button></div>
+</div>
+
+<div class="log">
+<h2>📢 Panel Bos</h2>
+<p id="message">Semua karyawan sedang berada di kantor.</p>
+<button onclick="boss('Semua karyawan, tetap fokus dan lanjutkan pekerjaan!')">📣 Panggil Karyawan</button>
+<button onclick="boss('Waktunya istirahat sebentar!')">☕ Perintahkan Istirahat</button>
+</div>
+</main>
+<footer>ATARVERSE Virtual Office · 2026</footer>
+<script>
+function visit(room){
+document.getElementById('message').textContent='Boss sedang mengunjungi '+room+'.';
+}
+function boss(message){
+document.getElementById('message').textContent=message;
+}
+</script>
+</body>
+  </html>
+  
