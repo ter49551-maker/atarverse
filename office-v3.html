@@ -3,40 +3,28 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ATARVERSE Corporate Life</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATARVERSE - Virtual Office</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#111b2b;color:white;font-family:Arial}
-#ui{position:fixed;z-index:5;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.logo,.time{background:#101e31ed;border:1px solid #49627d;border-radius:12px;padding:12px}
-.logo b{color:#54d9ff;letter-spacing:2px}
-.logo small{display:block;font-size:10px;color:#b5c8da;margin-top:4px}
-#bottom{position:fixed;z-index:5;bottom:12px;left:12px;right:12px;background:#101e31ed;border:1px solid #49627d;border-radius:15px;padding:12px}
-#selected{color:#60dafa;font-weight:bold}
-#info{font-size:12px;color:#d0dce8;margin:7px 0}
-.controls{display:flex;gap:7px;flex-wrap:wrap}
-button{background:#294663;color:white;border:0;border-radius:9px;padding:10px;font-weight:bold}
-button.active{background:#087fa9}
-#hint{position:fixed;z-index:4;top:78px;left:12px;background:#101e31df;border-radius:9px;padding:9px;font-size:11px;color:#d2e2ef}
+body{margin:0;overflow:hidden;background:#101c2c;color:white;font-family:Arial}
+#top{position:fixed;z-index:5;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.panel{background:#10243beF;border:1px solid #45617a;border-radius:12px;padding:12px}
+#brand{font-size:19px;font-weight:bold;color:#55dafa;letter-spacing:2px}
+small{color:#c1d4e3}
+#status{position:fixed;z-index:5;bottom:12px;left:12px;right:12px;background:#10243bef;border:1px solid #45617a;border-radius:12px;padding:12px;font-size:12px}
+#task{color:#65dafa;font-weight:bold;margin-bottom:6px}
+#employees{color:#d4e3ee}
 </style>
 </head>
 <body>
-<div id="ui">
- <div class="logo"><b>ATARVERSE</b><small>CORPORATE LIFE SIMULATOR</small></div>
- <div class="time" id="time">DAY 01 • 09:00</div>
+<div id="top">
+ <div class="panel"><div id="brand">ATARVERSE</div><small>CORPORATE LIFE SIMULATOR</small></div>
+ <div class="panel" id="clock">DAY 01 • 09:00</div>
 </div>
-<div id="hint">Geser untuk melihat kantor • Cubit untuk zoom<br>Pilih karakter untuk mengikutinya</div>
-<div id="bottom">
- <div id="selected">BOSS CONTROL</div>
- <div id="info">Pilih karyawan untuk melihat aktivitasnya.</div>
- <div class="controls">
-  <button id="free" class="active" onclick="setMode('free')">🌐 Mode Bos</button>
-  <button id="follow" onclick="setMode('follow')">👤 Ikuti Karyawan</button>
-  <button onclick="command('Bekerja')">💻 Kerja</button>
-  <button onclick="command('Istirahat')">☕ Istirahat</button>
-  <button onclick="command('Meeting')">🤝 Meeting</button>
- </div>
+<div id="status">
+ <div id="task">KANTOR BEROPERASI</div>
+ <div id="employees">Menghubungkan sistem pesanan pelanggan...</div>
 </div>
 
 <script type="importmap">
@@ -45,10 +33,15 @@ button.active{background:#087fa9}
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL='https://rdekkuvhiqypkuftkbco.supabase.co';
+const SUPABASE_KEY='sb_publishable_1sG8uA2sjpgfm5XdHAjYcA_TpllHn0m';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9bb5c8);
-scene.fog=new THREE.Fog(0x9bb5c8,35,75);
+scene.background=new THREE.Color(0x9db8ca);
+scene.fog=new THREE.Fog(0x9db8ca,35,80);
 
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,150);
 camera.position.set(25,27,30);
@@ -57,188 +50,120 @@ const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1;
 document.body.appendChild(renderer.domElement);
 
 const orbit=new OrbitControls(camera,renderer.domElement);
 orbit.enableDamping=true;
 orbit.target.set(0,0,0);
 orbit.maxPolarAngle=Math.PI/2.05;
-orbit.minDistance=8;
 orbit.maxDistance=65;
+orbit.minDistance=9;
 
 scene.add(new THREE.HemisphereLight(0xffffff,0x718092,2));
 const sun=new THREE.DirectionalLight(0xfff4df,3);
 sun.position.set(-15,25,15);
 sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);
 scene.add(sun);
 
-const mat=(c,r=.75,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const floor=mat(0xd5dce1),wall=mat(0xe8edf0),wood=mat(0x98704e);
-const glass=new THREE.MeshStandardMaterial({color:0x82cde2,transparent:true,opacity:.24,roughness:.15});
-const metal=mat(0x596b7c,.35,.65);
-const dark=mat(0x26384a);
-const carpet=mat(0x9caeb8);
+const material=(c,r=.75)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const floor=material(0xd5dce1),wall=material(0xe8edf0);
+const wood=material(0x98704e),metal=material(0x596b7c);
+const dark=material(0x26384a);
+const glass=new THREE.MeshStandardMaterial({color:0x82cde2,transparent:true,opacity:.25});
 
-function box(w,h,d,x,y,z,m,cast=true){
+function box(w,h,d,x,y,z,m){
  const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
- o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;scene.add(o);return o;
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;
 }
-function cylinder(r1,r2,h,x,y,z,m){
- const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),m);
+function cylinder(r,h,x,y,z,m){
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),m);
  o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o;
 }
 
-// HALAMAN DAN BANGUNAN BESAR
-box(38,.5,29,0,-.4,0,mat(0x687c78));
-box(31,.35,23,0,-.05,0,floor);
+// KANTOR
+box(32,.4,24,0,-.2,0,floor);
+box(32,3.5,.3,0,1.6,-12,wall);
+box(32,3.5,.3,0,1.6,12,wall);
+box(.3,3.5,24,-16,1.6,0,wall);
+box(.3,3.5,24,16,1.6,0,wall);
 
-// Dinding luar, atap sengaja terbuka
-box(31,3.6,.3,0,1.7,-11.5,wall);
-box(31,3.6,.3,0,1.7,11.5,wall);
-box(.3,3.6,23,-15.5,1.7,0,wall);
-box(.3,3.6,23,15.5,1.7,0,wall);
+box(14,3,.12,0,1.5,-2,glass);
+box(.12,3,9,-2,1.5,-7,glass);
+box(.12,3,9,8,1.5,-7,glass);
+box(14,3,.12,0,1.5,2.5,glass);
 
-// Dinding kaca depan
-box(30,2.8,.12,0,1.5,11.32,glass);
-
-// Area karpet
-box(13,.035,8,-8,.17,-6,carpet);
-box(13,.035,8,7,.17,-6,mat(0xb7c4ba));
-box(13,.035,8,-8,.17,3,mat(0xb9b5a9));
-box(13,.035,8,7,.17,3,mat(0xb2becd));
-
-// Sekat kaca antar area
-function glassWall(w,h,d,x,y,z){
- box(w,h,d,x,y,z,glass,false);
- box(w,.08,d,x,y+h/2,z,metal,false);
+function desk(x,z){
+ box(2,.15,1,x,.95,z,wood);
+ for(const dx of [-.8,.8])for(const dz of [-.35,.35])
+ box(.08,.9,.08,x+dx,.48,z+dz,metal);
+ box(.8,.55,.08,x,1.3,z-.35,dark);
+ box(.7,.4,.02,x,1.3,z-.3,material(0x24617d));
 }
-glassWall(12,3,.14,0,1.7,-2);
-glassWall(.14,3,8,-1.5,1.7,-6);
-glassWall(.14,3,8,7.5,1.7,-6);
-glassWall(12,3,.14,0,1.7,2.5);
-glassWall(.14,3,7,-1.5,1.7,6.5);
-glassWall(.14,3,7,7.5,1.7,6.5);
+function chair(x,z){
+ cylinder(.4,.13,x,.62,z,metal);
+ cylinder(.06,.6,x,.3,z,metal);
+ box(.7,.12,.12,x,.95,z+.25,dark);
+}
+for(const z of [-9,-6,-3])for(const x of [-12,-8,-4,4,8,12]){
+ desk(x,z);chair(x,z+1.1);
+}
+box(5,.15,2,11,1,7,wood);
+for(const x of [9,11,13])for(const z of [5.5,8.5])chair(x,z);
+box(4,.18,1.5,-11,1,5,wood);
+box(3,.5,1,-9,.5,9,wood);
 
-// Dinding ruang direktur
-box(7,3,.2,-11,1.5,1,wall);
-box(.2,3,7,-7.5,1.5,4.5,wall);
-box(7,3,.2,-11,1.5,8,wall);
-
-// Nama area
-function sign(text,x,z){
+function label(text,x,z){
  const c=document.createElement('canvas');c.width=512;c.height=128;
  const ctx=c.getContext('2d');
  ctx.fillStyle='#18354d';ctx.fillRect(0,0,512,128);
- ctx.fillStyle='white';ctx.font='bold 40px Arial';ctx.textAlign='center';
+ ctx.fillStyle='white';ctx.font='bold 38px Arial';ctx.textAlign='center';
  ctx.fillText(text,256,80);
  const tex=new THREE.CanvasTexture(c);
- const o=new THREE.Mesh(new THREE.PlaneGeometry(3.5,.85),new THREE.MeshBasicMaterial({map:tex}));
- o.rotation.x=-Math.PI/2;o.position.set(x,.2,z);scene.add(o);
+ const o=new THREE.Mesh(new THREE.PlaneGeometry(4,.9),new THREE.MeshBasicMaterial({map:tex}));
+ o.rotation.x=-Math.PI/2;o.position.set(x,.02,z);scene.add(o);
 }
-sign('DIRECTOR OFFICE',-11,-3);
-sign('SCRIPT DEPARTMENT',-8,-10);
-sign('VIDEO PRODUCTION',7,-10);
-sign('VOICE STUDIO',12,-2);
-sign('DESIGN DEPARTMENT',-8,1);
-sign('MARKETING',7,1);
-sign('MEETING ROOM',12,7);
-sign('PANTRY',-8,9);
-sign('FINANCE',1,9);
-sign('PRAYER ROOM',10,9);
+label('DIRECTOR',-11,-3);
+label('SCRIPT',-8,-10);
+label('VIDEO STUDIO',7,-10);
+label('VOICE STUDIO',12,-2);
+label('DESIGN',-8,1);
+label('MARKETING',7,1);
+label('MEETING ROOM',11,9);
+label('FINANCE',1,9);
 
-// Furnitur workstation
-function desk(x,z){
- box(2,.16,1,x,.95,z,wood);
- for(let dx of [-.82,.82])for(let dz of [-.36,.36])
- box(.09,.9,.09,x+dx,.48,z+dz,metal);
- box(.85,.58,.09,x,1.3,z-.35,dark);
- box(.72,.43,.018,x,1.3,z-.29,mat(0x24516b,.3));
- box(.35,.035,.23,x,1.06,z+.17,mat(0x293847));
-}
-function chair(x,z){
- cylinder(.42,.42,.13,x,.62,z,mat(0x344b61));
- box(.72,.12,.15,x,.98,z+.26,dark);
- cylinder(.07,.55,.07,x,.3,z,metal);
-}
-for(let z of [-9,-6,-3])for(let x of [-12,-8,-4,4,8,12]){
- desk(x,z);chair(x,z+1.15);
-}
-
-// Meja direktur
-box(3,.18,1.5,-11,1.1,4,wood);
-box(.12,1,.12,-12.2,.55,3.5,metal);
-box(.12,1,.12,-9.8,.55,3.5,metal);
-box(1,.7,.08,-11,1.55,3.4,dark);
-box(2.8,.5,.8,-11,.4,7,mat(0x536c7f));
-box(.8,.35,.8,-12,.6,7,mat(0x536c7f));
-
-// Ruang meeting
-box(5,.18,2,11,1,7,wood);
-for(let x of [9,11,13])for(let z of [5.4,8.6])chair(x,z);
-
-// Studio video
-box(3,.18,1,11,1,-5,dark);
-cylinder(.16,.16,.6,9,1.4,-4,metal);
-box(.5,.4,.35,9,1.9,-4,dark);
-
-// Pantry
-box(4,1,.8,-9,.7,9.7,wood);
-box(.8,1.8,.8,-5,1,9.7,mat(0xd8e0e6));
-cylinder(.14,.14,.3,-8,1.3,9.4,mat(0x43352d));
-
-// Ruang musala
-for(let x of [8.5,10,11.5])box(.7,.035,1.7,x,.22,9.5,mat(0x3e8070));
-
-// Tanaman
 function plant(x,z){
- cylinder(.3,.38,.5,x,.35,z,wood);
- for(let i=0;i<6;i++){
-  const leaf=new THREE.Mesh(new THREE.ConeGeometry(.2,1.2,8),mat(0x397b4e));
-  leaf.position.set(x+(Math.random()-.5)*.4,.9,z+(Math.random()-.5)*.4);
+ cylinder(.35,.5,x,.25,z,wood);
+ for(let i=0;i<5;i++){
+  const leaf=new THREE.Mesh(new THREE.ConeGeometry(.2,1.1,8),material(0x397b4e));
+  leaf.position.set(x+Math.sin(i)*.2,.9,z+Math.cos(i)*.2);
   scene.add(leaf);
  }
 }
 plant(-14,-10);plant(14,-10);plant(-14,10);plant(14,10);
-plant(-4,5);plant(4,5);
 
-// KARAKTER MANUSIA
+// KARYAWAN
 const workers=[];
 function person(name,job,color,x,z){
  const root=new THREE.Group();root.position.set(x,0,z);scene.add(root);
- const skin=mat(0xd49a76),shirt=mat(color),pants=mat(0x26374b),hair=mat(0x29201e);
+ const skin=material(0xd49a76),shirt=material(color),pants=material(0x26374b);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.27,20,16),skin);
+ head.position.y=1.72;root.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.28,16,10,0,Math.PI*2,0,Math.PI/2),material(0x29201e));
+ hair.position.y=1.84;root.add(hair);
  const body=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.55,5,12),shirt);
  body.position.y=1.08;root.add(body);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.27,24,20),skin);
- head.position.set(0,1.72,0);root.add(head);
- const cap=new THREE.Mesh(new THREE.SphereGeometry(.28,20,12,0,Math.PI*2,0,Math.PI/2),hair);
- cap.position.y=1.84;root.add(cap);
- const white=mat(0xffffff),black=mat(0x171717);
- for(let s of [-1,1]){
-  const eye=new THREE.Mesh(new THREE.SphereGeometry(.045,12,12),white);
-  eye.position.set(s*.09,1.75,.245);root.add(eye);
-  const pupil=new THREE.Mesh(new THREE.SphereGeometry(.022,10,10),black);
-  pupil.position.set(s*.09,1.75,.283);root.add(pupil);
-  const brow=new THREE.Mesh(new THREE.BoxGeometry(.1,.025,.025),hair);
-  brow.position.set(s*.09,1.83,.26);root.add(brow);
- }
- const nose=new THREE.Mesh(new THREE.SphereGeometry(.04,10,10),skin);
- nose.position.set(0,1.67,.27);root.add(nose);
- const mouth=new THREE.Mesh(new THREE.BoxGeometry(.1,.025,.025),mat(0x8b4141));
- mouth.position.set(0,1.6,.265);root.add(mouth);
- const legs=[];
- for(let s of [-1,1]){
+ const legs=[],arms=[];
+ for(const s of [-1,1]){
   const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.42,4,8),pants);
   leg.position.set(s*.13,.45,0);root.add(leg);legs.push(leg);
   const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.38,4,8),skin);
-  arm.position.set(s*.32,1.05,0);arm.rotation.z=s*.18;root.add(arm);
+  arm.position.set(s*.32,1.05,0);root.add(arm);arms.push(arm);
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.04,10,10),material(0xffffff));
+  eye.position.set(s*.09,1.75,.24);root.add(eye);
  }
- const w={name,job,root,legs,activity:'Bekerja',target:null};
- workers.push(w);root.userData.worker=w;
+ const w={name,job,root,legs,arms,target:null,working:false,task:null,phase:Math.random()*6};
+ workers.push(w);
  return w;
 }
 person('Arka','Director AI',0x356f9f,-11,2);
@@ -250,22 +175,140 @@ person('Raka','Marketing AI',0xc18a50,5,0);
 person('Mira','Finance AI',0x6075aa,1,9);
 person('Fajar','Office Staff AI',0xa45f76,4,8);
 
-let selected=null,mode='free';
-const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
+// MEJA KERJA SETIAP DEPARTEMEN
+const stations={
+ 'script':new THREE.Vector3(-8,0,-8),
+ 'video':new THREE.Vector3(8,0,-8),
+ 'voice':new THREE.Vector3(12,0,-1),
+ 'design':new THREE.Vector3(-5,0,0),
+ 'marketing':new THREE.Vector3(5,0,0),
+ 'finance':new THREE.Vector3(1,0,9),
+ 'director':new THREE.Vector3(-11,0,2),
+ 'staff':new THREE.Vector3(4,0,8)
+};
+const jobs={
+ 'script':workers[1],
+ 'video':workers[2],
+ 'voice':workers[3],
+ 'design':workers[4],
+ 'marketing':workers[5],
+ 'finance':workers[6],
+ 'director':workers[0],
+ 'staff':workers[7]
+};
 
-renderer.domElement.addEventListener('pointerdown',e=>{
- const r=renderer.domElement.getBoundingClientRect();
- pointer.x=(e.clientX-r.left)/r.width*2-1;
- pointer.y=-(e.clientY-r.top)/r.height*2+1;
- ray.setFromCamera(pointer,camera);
- const hits=ray.intersectObjects(workers.flatMap(w=>w.root.children),true);
- if(hits.length){
-  let o=hits[0].object;
-  while(o&&!o.userData.worker)o=o.parent;
-  if(o&&o.userData.worker){
-   selected=o.userData.worker;
-   document.getElementById('selected').textContent=selected.name+' — '+selected.job;
-   document.getElementById('info').textContent='Aktivitas: '+selected.activity;
+function department(order){
+ const s=((order.title||'')+' '+(order.description||'')).toLowerCase();
+ if(/video|film|reels|shorts|youtube|animasi/.test(s))return 'video';
+ if(/voice|suara|narasi|voice over|audio|podcast/.test(s))return 'voice';
+ if(/desain|design|logo|poster|banner|gambar|thumbnail/.test(s))return 'design';
+ if(/script|naskah|caption|artikel|copywriting|konten|ide/.test(s))return 'script';
+ if(/marketing|promosi|iklan|campaign|pemasaran/.test(s))return 'marketing';
+ return 'script';
+}
+
+const seen=new Set();
+let activeOrders=0;
+
+async function checkOrders(){
+ try{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session){
+   document.getElementById('task').textContent='KANTOR ATARVERSE';
+   document.getElementById('employees').textContent='Karyawan siap bekerja. Login Owner diperlukan untuk membaca pesanan.';
+   return;
+  }
+
+  const {data,error}=await supabase.from('orders')
+   .select('id,title,description,status,created_at')
+   .in('status',['pending','processing'])
+   .order('created_at',{ascending:true})
+   .limit(30);
+
+  if(error)throw error;
+
+  for(const order of data||[]){
+   if(seen.has(order.id))continue;
+   seen.add(order.id);
+   const dept=department(order);
+   const worker=jobs[dept];
+   worker.task=order;
+   worker.working=true;
+   worker.target=stations[dept].clone();
+   activeOrders++;
+   document.getElementById('task').textContent='PESANAN BARU: '+(order.title||'Proyek pelanggan');
+   document.getElementById('employees').textContent=worker.name+' menerima pekerjaan sebagai '+worker.job+'.';
+  }
+
+  if(activeOrders===0){
+   document.getElementById('task').textContent='KANTOR BEROPERASI NORMAL';
+   document.getElementById('employees').textContent='Belum ada pesanan aktif. Karyawan menjalankan aktivitas kantor.';
+  }else{
+   document.getElementById('employees').textContent=activeOrders+' pesanan sedang diproses oleh tim ATARVERSE.';
+  }
+ }catch(e){
+  console.error(e);
+  document.getElementById('task').textContent='SISTEM PESANAN BELUM TERHUBUNG';
+  document.getElementById('employees').textContent='Periksa login Owner dan izin akses database Supabase.';
+ }
+}
+
+// WAKTU KANTOR
+let minutes=540;
+setInterval(()=>{
+ minutes=(minutes+1)%1440;
+ document.getElementById('clock').textContent=
+ 'DAY 01 • '+String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
+},1000);
+
+// ANIMASI KARYAWAN
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+
+ workers.forEach(w=>{
+  if(w.target){
+   const dx=w.target.x-w.root.position.x;
+   const dz=w.target.z-w.root.position.z;
+   const d=Math.hypot(dx,dz);
+   if(d>.2){
+    w.root.position.x+=dx/d*.025;
+    w.root.position.z+=dz/d*.025;
+    w.root.rotation.y=Math.atan2(dx,dz);
+    w.legs[0].rotation.x=Math.sin(t*8+w.phase)*.65;
+    w.legs[1].rotation.x=-Math.sin(t*8+w.phase)*.65;
+   }else{
+    w.target=null;
+    w.legs.forEach(l=>l.rotation.x=0);
+   }
+  }else if(w.working){
+   w.legs.forEach(l=>l.rotation.x=0);
+   w.arms[0].rotation.x=Math.sin(t*5+w.phase)*.35;
+   w.arms[1].rotation.x=-Math.sin(t*5+w.phase)*.35;
+  }else{
+   w.legs.forEach(l=>l.rotation.x=0);
+   w.arms.forEach(a=>a.rotation.x=Math.sin(t*.8+w.phase)*.04);
+  }
+ });
+
+ orbit.update();
+ renderer.render(scene,camera);
+}
+animate();
+
+checkOrders();
+setInterval(checkOrders,7000);
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
+entById('info').textContent='Aktivitas: '+selected.activity;
    if(mode==='follow')followTarget.copy(selected.root.position);
   }
  }
