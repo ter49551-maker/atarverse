@@ -3,271 +3,202 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATARVERSE Office</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATARVERSE 3D Office</title>
 <style>
-body{margin:0;overflow:hidden;font-family:Arial;background:#a9c8dc}
-#info{position:fixed;top:15px;left:15px;padding:14px;background:#102b45;color:white;border-radius:12px;z-index:2}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#17283b;color:white;font-family:Arial}
+#hud{position:fixed;z-index:5;top:12px;left:12px;padding:13px 16px;background:#10243bea;border:1px solid #45617a;border-radius:12px}
+#hud b{color:#65dafa;letter-spacing:2px;font-size:20px}
+#status{font-size:12px;color:#c8d9e8;margin-top:5px}
+#error{display:none;position:fixed;z-index:10;top:90px;left:12px;right:12px;padding:15px;background:#641f2b;color:white;border-radius:10px;white-space:pre-wrap}
+#hint{position:fixed;bottom:12px;left:12px;padding:9px 12px;background:#10243bea;border-radius:9px;font-size:12px}
 </style>
 </head>
 <body>
-<div id="info">
-<strong>ATARVERSE</strong><br>
-KANTOR 3D AKTIF
+<div id="hud">
+<b>ATARVERSE</b>
+<div id="status">CORPORATE LIFE SIMULATOR • DAY 01</div>
 </div>
+<div id="error"></div>
+<div id="hint">Geser layar untuk memutar kantor • Cubit untuk zoom</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-<script>
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0xa9c8dc);
+<script type="module">
+try {
+const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 
-const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000);
-camera.position.set(20,20,25);
-camera.lookAt(0,0,0);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9bb8ce);
+scene.fog = new THREE.Fog(0x9bb8ce,45,90);
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const camera = new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,150);
+camera.position.set(25,24,29);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x445566,2));
-const light=new THREE.DirectionalLight(0xffffff,2);
-light.position.set(10,20,10);
-scene.add(light);
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,2));
+const sun=new THREE.DirectionalLight(0xffffff,2.5);
+sun.position.set(-15,25,15);
+sun.castShadow=true;
+scene.add(sun);
 
-const floor=new THREE.Mesh(
-new THREE.BoxGeometry(24,.4,18),
-new THREE.MeshStandardMaterial({color:0xd6dce2})
-);
-floor.position.y=-.2;
-scene.add(floor);
+const orbitTarget=new THREE.Vector3(0,0,0);
+let dragging=false,px=0,py=0;
+let angle=Math.PI/4, elevation=.72, distance=39;
 
-function building(w,h,d,x,y,z,color){
-const obj=new THREE.Mesh(
-new THREE.BoxGeometry(w,h,d),
-new THREE.MeshStandardMaterial({color:color})
-);
-obj.position.set(x,y,z);
-scene.add(obj);
+function updateCamera(){
+ camera.position.set(
+ orbitTarget.x+distance*Math.sin(angle)*Math.cos(elevation),
+ orbitTarget.y+distance*Math.sin(elevation),
+ orbitTarget.z+distance*Math.cos(angle)*Math.cos(elevation)
+ );
+ camera.lookAt(orbitTarget);
 }
+updateCamera();
 
-building(24,3,.3,0,1.5,-9,0xffffff);
-building(24,3,.3,0,1.5,9,0xffffff);
-building(.3,3,18,-12,1.5,0,0xffffff);
-building(.3,3,18,12,1.5,0,0xffffff);
-
-const colors=[0x2879bb,0x36a36a,0xd18c36,0x9b65b5,0x259d9b,0xc45b70,0x536fbd,0x98704e];
-const names=['Arka','Nara','Bima','Sasa','Dina','Raka','Mira','Fajar'];
-
-const people=[];
-for(let i=0;i<8;i++){
-const group=new THREE.Group();
-const body=new THREE.Mesh(
-new THREE.BoxGeometry(.7,1,.45),
-new THREE.MeshStandardMaterial({color:colors[i]})
-);
-body.position.y=1;
-group.add(body);
-
-const head=new THREE.Mesh(
-new THREE.SphereGeometry(.3,16,16),
-new THREE.MeshStandardMaterial({color:0xe0b18d})
-);
-head.position.y=1.75;
-group.add(head);
-
-group.position.set(-9+(i%4)*6,0,-5+Math.floor(i/4)*9);
-scene.add(group);
-people.push(group);
-}
-
-const controls={drag:false,x:0,y:0};
 renderer.domElement.addEventListener('pointerdown',e=>{
-controls.drag=true;controls.x=e.clientX;controls.y=e.clientY;
+ dragging=true;px=e.clientX;py=e.clientY;
+ renderer.domElement.setPointerCapture(e.pointerId);
 });
-addEventListener('pointerup',()=>controls.drag=false);
-addEventListener('pointermove',e=>{
-if(!controls.drag)return;
-camera.position.x+=(controls.x-e.clientX)*.04;
-camera.position.z+=(controls.y-e.clientY)*.04;
-controls.x=e.clientX;controls.y=e.clientY;
-camera.lookAt(0,0,0);
+renderer.domElement.addEventListener('pointerup',()=>dragging=false);
+renderer.domElement.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ angle-=(e.clientX-px)*.008;
+ elevation=Math.max(.15,Math.min(1.25,elevation+(e.clientY-py)*.006));
+ px=e.clientX;py=e.clientY;updateCamera();
 });
+renderer.domElement.addEventListener('wheel',e=>{
+ distance=Math.max(15,Math.min(65,distance+e.deltaY*.035));
+ updateCamera();
+},{passive:true});
 
-function animate(){
-requestAnimationFrame(animate);
-const t=Date.now()*.002;
-people.forEach((p,i)=>p.position.y=Math.abs(Math.sin(t+i))*.12);
-renderer.render(scene,camera);
+const mat=(color,roughness=.8)=>new THREE.MeshStandardMaterial({color,roughness});
+const floorMat=mat(0xd8e0e7);
+const wallMat=mat(0xeaf0f4);
+const wood=mat(0x98704e);
+const metal=mat(0x52677a);
+const glass=new THREE.MeshStandardMaterial({color:0x71c9e8,transparent:true,opacity:.28});
+
+function box(w,h,d,x,y,z,m){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;
+ scene.add(o);return o;
 }
-animate();
 
-addEventListener('resize',()=>{
-camera.aspect=innerWidth/innerHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(innerWidth,innerHeight);
-});
-</script>
-</body>
-</html>
-tan2(dx,dz);
-    w.legs[0].rotation.x=Math.sin(t*8+w.phase)*.65;
-    w.legs[1].rotation.x=-Math.sin(t*8+w.phase)*.65;
-   }else{
-    w.target=null;
-    w.legs.forEach(l=>l.rotation.x=0);
-   }
-  }else if(w.working){
-   w.legs.forEach(l=>l.rotation.x=0);
-   w.arms[0].rotation.x=Math.sin(t*5+w.phase)*.35;
-   w.arms[1].rotation.x=-Math.sin(t*5+w.phase)*.35;
-  }else{
-   w.legs.forEach(l=>l.rotation.x=0);
-   w.arms.forEach(a=>a.rotation.x=Math.sin(t*.8+w.phase)*.04);
-  }
- });
+box(32,.5,24,0,-.25,0,floorMat);
+box(32,4,.35,0,2,-12,wallMat);
+box(32,4,.35,0,2,12,wallMat);
+box(.35,4,24,-16,2,0,wallMat);
+box(.35,4,24,16,2,0,wallMat);
 
- orbit.update();
- renderer.render(scene,camera);
+// PARTISI KACA
+box(13,2.8,.12,0,1.4,-3,glass);
+box(.12,2.8,8,-3,1.4,-7,glass);
+box(.12,2.8,8,7,1.4,-7,glass);
+box(13,2.8,.12,0,1.4,2,glass);
+
+function desk(x,z){
+ box(2,.15,1,x,1,z,wood);
+ for(const dx of [-.8,.8])for(const dz of [-.35,.35])
+ box(.09,.9,.09,x+dx,.5,z+dz,metal);
+ box(.8,.55,.08,x,1.4,z-.35,metal);
+ box(.72,.4,.025,x,1.4,z-.29,mat(0x247ca0));
 }
-animate();
-
-checkOrders();
-setInterval(checkOrders,7000);
-
-addEventListener('resize',()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
-</script>
-</body>
-</html>
-tan2(dx,dz);
-    w.legs[0].rotation.x=Math.sin(t*8+w.phase)*.65;
-    w.legs[1].rotation.x=-Math.sin(t*8+w.phase)*.65;
-   }else{
-    w.target=null;
-    w.legs.forEach(l=>l.rotation.x=0);
-   }
-  }else if(w.working){
-   w.legs.forEach(l=>l.rotation.x=0);
-   w.arms[0].rotation.x=Math.sin(t*5+w.phase)*.35;
-   w.arms[1].rotation.x=-Math.sin(t*5+w.phase)*.35;
-  }else{
-   w.legs.forEach(l=>l.rotation.x=0);
-   w.arms.forEach(a=>a.rotation.x=Math.sin(t*.8+w.phase)*.04);
-  }
- });
-
- orbit.update();
- renderer.render(scene,camera);
+function chair(x,z){
+ box(.75,.15,.7,x,.65,z,mat(0x26394d));
+ box(.75,.8,.13,x,.95,z+.3,mat(0x26394d));
+ box(.08,.55,.08,x,.3,z,metal);
 }
-animate();
-
-checkOrders();
-setInterval(checkOrders,7000);
-
-addEventListener('resize',()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
-</script>
-</body>
-</html>
-tan2(dx,dz);
-    w.legs[0].rotation.x=Math.sin(t*8+w.phase)*.65;
-    w.legs[1].rotation.x=-Math.sin(t*8+w.phase)*.65;
-   }else{
-    w.target=null;
-    w.legs.forEach(l=>l.rotation.x=0);
-   }
-  }else if(w.working){
-   w.legs.forEach(l=>l.rotation.x=0);
-   w.arms[0].rotation.x=Math.sin(t*5+w.phase)*.35;
-   w.arms[1].rotation.x=-Math.sin(t*5+w.phase)*.35;
-  }else{
-   w.legs.forEach(l=>l.rotation.x=0);
-   w.arms.forEach(a=>a.rotation.x=Math.sin(t*.8+w.phase)*.04);
-  }
- });
-
- orbit.update();
- renderer.render(scene,camera);
+for(const p of [[-11,-9],[-7,-9],[-3,-9],[5,-9],[9,-9],[13,-9],[-8,0],[-4,0],[5,0],[9,0]]){
+ desk(p[0],p[1]);chair(p[0],p[1]+1.2);
 }
-animate();
 
-checkOrders();
-setInterval(checkOrders,7000);
+box(5,.2,2,10,1,7,wood);
+box(4,.2,1.5,-11,1,7,wood);
 
-addEventListener('resize',()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
-</script>
-</body>
-</html>
-entById('info').textContent='Aktivitas: '+selected.activity;
-   if(mode==='follow')followTarget.copy(selected.root.position);
-  }
+function floorLabel(text,x,z){
+ const c=document.createElement('canvas');
+ c.width=512;c.height=128;
+ const ctx=c.getContext('2d');
+ ctx.fillStyle='#17354e';ctx.fillRect(0,0,512,128);
+ ctx.fillStyle='white';ctx.font='bold 42px Arial';
+ ctx.textAlign='center';ctx.fillText(text,256,80);
+ const tex=new THREE.CanvasTexture(c);
+ const o=new THREE.Mesh(new THREE.PlaneGeometry(4,.9),new THREE.MeshBasicMaterial({map:tex}));
+ o.rotation.x=-Math.PI/2;o.position.set(x,.02,z);scene.add(o);
+}
+floorLabel('DIRECTOR',-11,-3);
+floorLabel('SCRIPT',-8,-10);
+floorLabel('VIDEO STUDIO',8,-10);
+floorLabel('VOICE STUDIO',12,-2);
+floorLabel('DESIGN',-6,1);
+floorLabel('MARKETING',6,1);
+floorLabel('MEETING ROOM',10,9);
+floorLabel('FINANCE',0,9);
+
+function plant(x,z){
+ const pot=new THREE.Mesh(new THREE.CylinderGeometry(.35,.25,.6,16),wood);
+ pot.position.set(x,.3,z);scene.add(pot);
+ for(let i=0;i<5;i++){
+  const leaf=new THREE.Mesh(new THREE.ConeGeometry(.2,1.2,8),mat(0x398052));
+  leaf.position.set(x+Math.sin(i*1.25)*.2,.95,z+Math.cos(i*1.25)*.2);
+  scene.add(leaf);
  }
-});
+}
+plant(-14,-10);plant(14,-10);plant(-14,10);plant(14,10);
 
-const followTarget=new THREE.Vector3();
-window.setMode=function(m){
- mode=m;
- document.getElementById('free').classList.toggle('active',m==='free');
- document.getElementById('follow').classList.toggle('active',m==='follow');
- if(m==='follow'&&selected)followTarget.copy(selected.root.position);
- document.getElementById('info').textContent=m==='free'?'Mode Bos: kamera bebas.':'Mode kehidupan: kamera mengikuti karyawan terpilih.';
-};
-window.command=function(a){
- if(!selected){document.getElementById('info').textContent='Pilih karyawan dulu.';return;}
- selected.activity=a;
- if(a==='Istirahat')selected.target.set(-9,0,9);
- else if(a==='Meeting')selected.target.set(11,0,7);
- else selected.target=null;
- document.getElementById('info').textContent=selected.name+' sekarang: '+a;
-};
+// DELAPAN KARYAWAN
+const names=['Arka','Nara','Bima','Sasa','Dina','Raka','Mira','Fajar'];
+const roles=['Director AI','Scriptwriter AI','Video Creator AI','Voice AI','Designer AI','Marketing AI','Finance AI','Office Staff AI'];
+const colors=[0x356f9f,0xa86c4b,0x42835c,0x8766a6,0x328c8a,0xc18a50,0x6075aa,0xa45f76];
+const people=[];
 
-let minutes=540;
+function makePerson(i,x,z){
+ const group=new THREE.Group();
+ const shirt=mat(colors[i]),skin=mat(0xd49a76),pants=mat(0x26374b);
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.55,5,12),shirt);
+ body.position.y=1.08;group.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.27,16,12),skin);
+ head.position.y=1.72;group.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.28,16,8,0,Math.PI*2,0,Math.PI/2),mat(0x29201e));
+ hair.position.y=1.84;group.add(hair);
+ const legs=[];
+ for(const side of [-1,1]){
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.42,4,8),pants);
+  leg.position.set(side*.13,.45,0);group.add(leg);legs.push(leg);
+  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.38,4,8),skin);
+  arm.position.set(side*.32,1.05,0);group.add(arm);
+ }
+ group.position.set(x,0,z);
+ scene.add(group);
+ people.push({group,legs,phase:i});
+}
+for(let i=0;i<8;i++){
+ makePerson(i,-12+(i%4)*8,-5+Math.floor(i/4)*10);
+}
+
+// JAM KANTOR
+let minute=9*60;
 setInterval(()=>{
- minutes=(minutes+1)%1440;
- document.getElementById('time').textContent='DAY 01 • '+String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
-},1000);
+ minute++;
+ document.getElementById('status').textContent=
+ 'DAY 01 • '+String(Math.floor(minute/60)%24).padStart(2,'0')+':'+String(minute%60).padStart(2,'0')+' • 8 KARYAWAN AKTIF';
+},60000);
 
-const timer=new THREE.Clock();
+const clock=new THREE.Clock();
 function animate(){
  requestAnimationFrame(animate);
- const t=timer.getElapsedTime();
- workers.forEach(w=>{
-  if(w.target){
-   const dx=w.target.x-w.root.position.x,dz=w.target.z-w.root.position.z;
-   const d=Math.hypot(dx,dz);
-   if(d>.18){
-    w.root.position.x+=dx/d*.025;
-    w.root.position.z+=dz/d*.025;
-    w.root.rotation.y=Math.atan2(dx,dz);
-    w.legs[0].rotation.x=Math.sin(t*7)*.65;
-    w.legs[1].rotation.x=-Math.sin(t*7)*.65;
-   }else{w.target=null;w.legs.forEach(l=>l.rotation.x=0);}
-  }else{
-   w.legs.forEach(l=>l.rotation.x=0);
-  }
+ const t=clock.getElapsedTime();
+ people.forEach((p,i)=>{
+  p.group.position.y=Math.abs(Math.sin(t*1.2+i))*.035;
+  p.legs[0].rotation.x=Math.sin(t*2+i)*.08;
+  p.legs[1].rotation.x=-Math.sin(t*2+i)*.08;
  });
- if(mode==='follow'&&selected){
-  followTarget.lerp(selected.root.position,.07);
-  const desired=new THREE.Vector3(
-   selected.root.position.x+4,
-   selected.root.position.y+4,
-   selected.root.position.z+6
-  );
-  camera.position.lerp(desired,.035);
-  orbit.target.lerp(followTarget,.08);
- }
- orbit.update();
  renderer.render(scene,camera);
 }
 animate();
@@ -277,67 +208,13 @@ addEventListener('resize',()=>{
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
-</script>
-</body>
-</html>').classList.toggle('active',m==='free');
- document.getElementById('follow').classList.toggle('active',m==='follow');
- if(m==='follow'&&selected)followTarget.copy(selected.root.position);
- document.getElementById('info').textContent=m==='free'?'Mode Bos: kamera bebas.':'Mode kehidupan: kamera mengikuti karyawan terpilih.';
-};
-window.command=function(a){
- if(!selected){document.getElementById('info').textContent='Pilih karyawan dulu.';return;}
- selected.activity=a;
- if(a==='Istirahat')selected.target.set(-9,0,9);
- else if(a==='Meeting')selected.target.set(11,0,7);
- else selected.target=null;
- document.getElementById('info').textContent=selected.name+' sekarang: '+a;
-};
 
-let minutes=540;
-setInterval(()=>{
- minutes=(minutes+1)%1440;
- document.getElementById('time').textContent='DAY 01 • '+String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
-},1000);
-
-const timer=new THREE.Clock();
-function animate(){
- requestAnimationFrame(animate);
- const t=timer.getElapsedTime();
- workers.forEach(w=>{
-  if(w.target){
-   const dx=w.target.x-w.root.position.x,dz=w.target.z-w.root.position.z;
-   const d=Math.hypot(dx,dz);
-   if(d>.18){
-    w.root.position.x+=dx/d*.025;
-    w.root.position.z+=dz/d*.025;
-    w.root.rotation.y=Math.atan2(dx,dz);
-    w.legs[0].rotation.x=Math.sin(t*7)*.65;
-    w.legs[1].rotation.x=-Math.sin(t*7)*.65;
-   }else{w.target=null;w.legs.forEach(l=>l.rotation.x=0);}
-  }else{
-   w.legs.forEach(l=>l.rotation.x=0);
-  }
- });
- if(mode==='follow'&&selected){
-  followTarget.lerp(selected.root.position,.07);
-  const desired=new THREE.Vector3(
-   selected.root.position.x+4,
-   selected.root.position.y+4,
-   selected.root.position.z+6
-  );
-  camera.position.lerp(desired,.035);
-  orbit.target.lerp(followTarget,.08);
- }
- orbit.update();
- renderer.render(scene,camera);
+} catch(err) {
+ const e=document.getElementById('error');
+ e.style.display='block';
+ e.textContent='ATARVERSE GAGAL MEMUAT 3D\\n'+String(err)+'\\nCoba buka dengan browser Chrome dan pastikan internet aktif.';
+ console.error(err);
 }
-animate();
-
-addEventListener('resize',()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
 </script>
 </body>
 </html>
