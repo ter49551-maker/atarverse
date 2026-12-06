@@ -3,44 +3,69 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATARVERSE 3D Office</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#09111f;color:#fff;font-family:Arial,sans-serif}
-header{padding:16px 5%;background:#101d30;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:bold;color:#72e5ff}
-.online{color:#63e6a1;font-size:12px}
-main{padding:20px 5%;max-width:1100px;margin:auto}
-.muted{color:#a8b9ce}
+body{margin:0;background:#081321;color:white;font-family:Arial,sans-serif}
+header{padding:17px 5%;background:#101f33;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.logo{font-size:23px;font-weight:bold;color:#72e5ff;letter-spacing:1px}
+.online{color:#64e6a0;font-size:12px}
+main{max-width:1100px;margin:auto;padding:20px 4%}
+h1{font-size:26px}
+h2{font-size:20px;margin-top:27px}
+.muted{color:#a8b9ce;font-size:14px;line-height:1.5}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
-.stat,.panel{background:#14243a;border:1px solid #29435f;border-radius:12px;padding:15px}
-.stat strong{display:block;color:#72e5ff;font-size:23px;margin-top:8px}
-.scene{background:linear-gradient(140deg,#193550,#0c1829);border:1px solid #35506b;border-radius:18px;padding:20px;overflow:hidden}
-.world{position:relative;width:320px;height:300px;margin:65px auto;transform:rotateX(55deg) rotateZ(-35deg);transform-style:preserve-3d}
-.floor{position:absolute;inset:0;background:#b7c9bf;border:7px solid #657f79;box-shadow:0 18px #405c58;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;padding:5px}
-.room{background:#dce5d9;border:3px solid #78938c;position:relative;display:flex;align-items:center;justify-content:center;color:#263d3c;font-size:12px;font-weight:bold;text-align:center}
-.desk{position:absolute;width:48px;height:30px;background:#95633d;border:3px solid #65432c;box-shadow:0 7px #553821;left:18%;top:28%}
-.desk:after{content:"💻";position:absolute;top:-24px;left:10px;font-size:19px}
-.desk.two{left:55%;top:55%}
-.plant{position:absolute;right:10%;bottom:10%;font-size:22px}
-.worker{position:absolute;z-index:5;font-size:29px;transform:rotateZ(35deg) rotateX(-55deg);filter:drop-shadow(1px 3px 2px #24352f);animation:walk 7s ease-in-out infinite alternate}
-.w1{left:17%;top:18%}
-.w2{left:65%;top:23%;animation-delay:-2s}
-.w3{left:30%;top:65%;animation-delay:-4s}
-.w4{left:70%;top:70%;animation-delay:-1s}
-@keyframes walk{0%{translate:0 0}30%{translate:30px 15px}60%{translate:-10px 35px}100%{translate:20px -5px}}
+.stat,.panel{background:#14243a;border:1px solid #29435f;border-radius:13px;padding:14px}
+.stat strong{display:block;color:#72e5ff;font-size:23px;margin-top:7px}
+.scene{background:radial-gradient(ellipse at center,#294761,#0c1829 75%);border:1px solid #35506b;border-radius:18px;padding:15px 5px;overflow:hidden;min-height:420px}
+.scene-title{text-align:center;color:#b9d1e8;font-size:13px}
+.world-wrap{height:365px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.world{width:340px;height:300px;position:relative;flex-shrink:0;transform:rotateX(53deg) rotateZ(-35deg);transform-style:preserve-3d}
+.floor{position:absolute;inset:0;background:#b8c9bf;border:7px solid #66847c;box-shadow:0 17px 0 #3c5b55,0 24px 30px #0008;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;padding:5px}
+.room{position:relative;background:linear-gradient(135deg,#e0e9df,#b8cec0);border:3px solid #78978b;display:flex;align-items:center;justify-content:center;color:#263d3a;font-size:12px;font-weight:bold;text-align:center}
+.room:nth-child(2){background:linear-gradient(135deg,#d5e4ee,#a9c1d1)}
+.room:nth-child(3){background:linear-gradient(135deg,#e9dfd1,#c9b69d)}
+.room:nth-child(4){background:linear-gradient(135deg,#d9e1e8,#afc1d1)}
+.room-label{background:#ffffffaa;padding:5px;border-radius:4px;z-index:1}
+.desk{position:absolute;width:45px;height:27px;background:#94633e;border:3px solid #64432b;box-shadow:0 6px 0 #50351f;left:18%;top:23%}
+.desk:after{content:"💻";position:absolute;top:-23px;left:10px;font-size:17px}
+.desk.d2{left:57%;top:23%}
+.desk.d3{left:18%;top:67%}
+.desk.d4{left:57%;top:67%}
+.plant{position:absolute;right:8%;bottom:7%;font-size:20px}
+.pantry{position:absolute;right:5%;top:5%;font-size:19px}
+.door{position:absolute;right:3%;bottom:3%;font-size:20px}
+.meeting-table{position:absolute;left:29%;top:42%;width:40%;height:25px;background:#866143;border:3px solid #593b28;box-shadow:0 5px #49311f}
+.meeting-table:after{content:"📋";position:absolute;left:40%;top:-23px}
+.worker{position:absolute;z-index:8;font-size:27px;left:0;top:0;transform:rotateZ(35deg) rotateX(-53deg);transform-origin:center;transition:left 3s ease,top 3s ease;cursor:pointer;filter:drop-shadow(1px 4px 2px #24352f);user-select:none}
+.worker .body{display:block}
+.worker.walking .body{animation:walk .38s infinite alternate}
+.worker.working .body{animation:type .55s infinite alternate}
+.worker.resting .body{animation:rest 1.3s infinite alternate}
+.worker.meeting .body{animation:talk .8s infinite alternate}
+.worker.selected-worker{filter:drop-shadow(0 0 8px #65eaff) drop-shadow(1px 4px 2px #24352f)}
+@keyframes walk{from{transform:translateY(-3px) rotate(-8deg)}to{transform:translateY(3px) rotate(8deg)}}
+@keyframes type{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(2px) rotate(3deg)}}
+@keyframes rest{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes talk{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .people{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
-.employee{background:#1b304b;border:1px solid #34516f;border-radius:10px;padding:13px;cursor:pointer}
+.employee{background:#1b304b;border:1px solid #34516f;border-radius:11px;padding:13px;cursor:pointer}
 .employee.selected{border:2px solid #72e5ff;background:#203c5b}
 .avatar{font-size:28px}
 .employee small{display:block;color:#a8b9ce;margin-top:5px}
-button{border:0;background:#72e5ff;color:#09111f;border-radius:8px;padding:12px 15px;font-weight:bold;cursor:pointer;margin:4px}
+.employee b{font-size:14px}
+button{border:0;background:#72e5ff;color:#09111f;border-radius:9px;padding:12px 13px;font-weight:bold;cursor:pointer;margin:4px}
+button:active{transform:scale(.96)}
 button.secondary{background:#29435f;color:white}
 .controls{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
-.message{background:#0d1b2d;padding:13px;border-radius:9px;color:#b9d1e8;min-height:45px;margin-top:12px}
-footer{text-align:center;color:#8093aa;padding:25px}
-@media(min-width:700px){.people{grid-template-columns:repeat(4,1fr)}.world{width:430px;height:360px}}
+.message{background:#0d1b2d;padding:14px;border-radius:9px;color:#b9d1e8;min-height:48px;margin-top:12px;line-height:1.5}
+footer{text-align:center;color:#8093aa;padding:25px;font-size:12px}
+@media(min-width:700px){
+.people{grid-template-columns:repeat(4,1fr)}
+.world{width:430px;height:360px}
+.world-wrap{height:430px}
+}
 </style>
 </head>
 <body>
@@ -48,9 +73,10 @@ footer{text-align:center;color:#8093aa;padding:25px}
 <div class="logo">ATARVERSE</div>
 <div class="online">● OFFICE ONLINE</div>
 </header>
+
 <main>
 <h1>🏢 Virtual Headquarters</h1>
-<p class="muted">Selamat datang, Boss. Ini kantor virtual perusahaanmu.</p>
+<p class="muted">Selamat datang, Boss. Kendalikan aktivitas perusahaanmu.</p>
 
 <div class="stats">
 <div class="stat">Karyawan<strong>4</strong></div>
@@ -58,36 +84,61 @@ footer{text-align:center;color:#8093aa;padding:25px}
 <div class="stat">Status<strong style="font-size:17px">Aktif</strong></div>
 </div>
 
-<h2>🌆 Tampilan Kantor 3D</h2>
-<p class="muted">Pilih karyawan di bawah untuk melihat dan memberi perintah.</p>
+<h2>🌆 Kantor 3D</h2>
+<p class="muted">Pilih karyawan atau berikan perintah melalui panel BOS.</p>
+
 <div class="scene">
-<div class="world">
+<div class="scene-title">ATARVERSE CORPORATE HEADQUARTERS</div>
+<div class="world-wrap">
+<div class="world" id="world">
 <div class="floor">
-<div class="room">MANAGER ROOM<div class="desk"></div><span class="plant">🪴</span></div>
-<div class="room">SCRIPT ROOM<div class="desk two"></div></div>
-<div class="room">VIDEO STUDIO<div class="desk"></div></div>
-<div class="room">MARKETING<div class="desk two"></div></div>
+<div class="room">
+<span class="room-label">MANAGER ROOM</span>
+<div class="desk"></div>
+<div class="plant">🪴</div>
 </div>
-<div class="worker w1">👨🏻‍💼</div>
-<div class="worker w2">👩🏻‍💻</div>
-<div class="worker w3">👨🏽‍🎨</div>
-<div class="worker w4">👩🏽‍💻</div>
+<div class="room">
+<span class="room-label">SCRIPT ROOM</span>
+<div class="desk d2"></div>
+</div>
+<div class="room">
+<span class="room-label">VIDEO STUDIO</span>
+<div class="desk d3"></div>
+</div>
+<div class="room">
+<span class="room-label">MARKETING</span>
+<div class="desk d4"></div>
+</div>
+<div class="meeting-table"></div>
+<div class="pantry">☕</div>
+<div class="door">🚪</div>
+</div>
+
+<div class="worker selected-worker" id="w0" style="left:15%;top:15%" onclick="selectWorker(0)"> <span class="body">👨🏻‍💼</span></div>
+<div class="worker" id="w1" style="left:64%;top:15%" onclick="selectWorker(1)"><span class="body">👩🏻‍💻</span></div>
+<div class="worker" id="w2" style="left:15%;top:65%" onclick="selectWorker(2)"><span class="body">👨🏽‍🎨</span></div>
+<div class="worker" id="w3" style="left:64%;top:65%" onclick="selectWorker(3)"><span class="body">👩🏽‍💻</span></div>
+</div>
 </div>
 </div>
 
 <h2>👨‍💻 Daftar Karyawan</h2>
 <div class="people">
-<div class="employee selected" onclick="selectWorker(0,this)">
-<div class="avatar">👨🏻‍💼</div><b>Manager AI</b><small id="s0">Mengatur tim</small>
+<div class="employee selected" id="e0" onclick="selectWorker(0)">
+<div class="avatar">👨🏻‍💼</div><b>Manager AI</b>
+<small id="s0">Mengatur tim</small>
 </div>
-<div class="employee" onclick="selectWorker(1,this)">
-<div class="avatar">👩🏻‍💻</div><b>Script Writer</b><small id="s1">Bekerja</small>
+<div class="employee" id="e1" onclick="selectWorker(1)">
+<div class="avatar">👩🏻‍💻</div><b>Script Writer</b>
+<small id="s1">Bekerja</small>
 </div>
-<div class="employee" onclick="selectWorker(2,this)">
-<div class="avatar">👨🏽‍🎨</div><b>Video Creator</b><small id="s2">Bekerja</small>
+<div class="employee" id="e2" onclick="selectWorker(2)">
+<div class="avatar">👨🏽‍🎨</div><b>Video Creator</b>
+<small id="s2">Bekerja</small>
 </div>
-<div class="employee" onclick="selectWorker(3,this)">
-<div class="avatar">👩🏽‍💻</div><b>Marketing AI</b><small id="s3">Bekerja</small>
+<div class="employee" id="e3" onclick="selectWorker(3)">
+<div class="avatar">👩🏽‍💻</div><b>Marketing AI</b>
+<small id="s3">Bekerja</small>
 </div>
 </div>
 
@@ -95,32 +146,87 @@ footer{text-align:center;color:#8093aa;padding:25px}
 <h2>👑 Panel BOS</h2>
 <p class="muted" id="selected">Karyawan terpilih: Manager AI</p>
 <div class="controls">
-<button onclick="command('Bekerja')">💻 Perintahkan Kerja</button>
+<button onclick="command('Bekerja')">💻 Kerja</button>
 <button onclick="command('Istirahat')">☕ Istirahat</button>
-<button onclick="command('Meeting')">📋 Panggil Meeting</button>
-<button class="secondary" onclick="command('Pulang')">🏠 Pulangkan</button>
+<button onclick="command('Meeting')">📋 Meeting</button>
+<button class="secondary" onclick="command('Pulang')">🏠 Pulang</button>
+<button class="secondary" onclick="commandAll('Bekerja')">Semua Kerja</button>
+<button class="secondary" onclick="commandAll('Meeting')">Semua Meeting</button>
 </div>
-<div class="message" id="message">Selamat datang, Boss! Semua karyawan siap menerima perintah.</div>
+<div class="message" id="message">Selamat datang, Boss! Pilih karyawan untuk memberi perintah.</div>
 </div>
 </main>
+
 <footer>ATARVERSE © 2026 · Your AI Company, Your Virtual World</footer>
 
 <script>
 const names=['Manager AI','Script Writer','Video Creator','Marketing AI'];
 let selected=0;
 let states=['Mengatur tim','Bekerja','Bekerja','Bekerja'];
-function selectWorker(n,el){
-selected=n;
-document.querySelectorAll('.employee').forEach(x=>x.classList.remove('selected'));
-el.classList.add('selected');
-document.getElementById('selected').textContent='Karyawan terpilih: '+names[n];
-document.getElementById('message').textContent=names[n]+' sedang '+states[n]+'.';
+
+const destinations={
+ Bekerja:[
+  [15,15],[64,15],[15,65],[64,65]
+ ],
+ Istirahat:[
+  [83,13],[88,18],[82,23],[90,27]
+ ],
+ Meeting:[
+  [38,43],[48,43],[38,53],[48,53]
+ ],
+ Pulang:[
+  [91,83],[94,83],[91,89],[94,89]
+ ]
+};
+
+function selectWorker(n){
+ selected=n;
+ document.querySelectorAll('.employee').forEach(x=>x.classList.remove('selected'));
+ document.querySelectorAll('.worker').forEach(x=>x.classList.remove('selected-worker'));
+ document.getElementById('e'+n).classList.add('selected');
+ document.getElementById('w'+n).classList.add('selected-worker');
+ document.getElementById('selected').textContent='Karyawan terpilih: '+names[n];
+ document.getElementById('message').textContent=names[n]+' sedang '+states[n]+'.';
 }
+
+function moveWorker(n,action){
+ const worker=document.getElementById('w'+n);
+ const body=worker.querySelector('.body');
+ const target=destinations[action][n];
+
+ worker.classList.remove('walking','working','resting','meeting');
+ worker.classList.add('walking');
+ worker.style.left=target[0]+'%';
+ worker.style.top=target[1]+'%';
+
+ states[n]=action;
+ document.getElementById('s'+n).textContent=action+' (berjalan...)';
+
+ setTimeout(()=>{
+  worker.classList.remove('walking');
+  if(action==='Bekerja') worker.classList.add('working');
+  if(action==='Istirahat') worker.classList.add('resting');
+  if(action==='Meeting') worker.classList.add('meeting');
+  if(action==='Pulang') worker.classList.add('resting');
+
+  document.getElementById('s'+n).textContent=action;
+ },3100);
+}
+
 function command(action){
-states[selected]=action;
-document.getElementById('s'+selected).textContent=action;
-document.getElementById('message').textContent='Perintah BOS: '+names[selected]+' sekarang '+action+'.';
+ moveWorker(selected,action);
+ document.getElementById('message').textContent=
+ 'Perintah BOS: '+names[selected]+' berjalan menuju '+action+'.';
+}
+
+function commandAll(action){
+ for(let n=0;n<names.length;n++){
+  moveWorker(n,action);
+ }
+ document.getElementById('message').textContent=
+ 'Perintah BOS: seluruh karyawan menuju '+action+'.';
 }
 </script>
 </body>
-</html>
+  </html>
+  
